@@ -1,4 +1,6 @@
 import styles from './ArticleParamsForm.module.scss';
+import clsx from 'clsx';
+
 import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { Select } from 'src/ui/select';
@@ -39,10 +41,11 @@ export const ArticleParamsForm = ({
 	const [backgroundColor, setBackgroundColor] = useState<OptionType>(
 		initialState.backgroundColor
 	);
-
 	const [contentWidth, setContentWidth] = useState<OptionType>(
 		initialState.contentWidth
 	);
+
+	const sidebarRef = useRef<HTMLElement>(null);
 
 	const handleSubmit = (e: FormEvent) => {
 		e.preventDefault();
@@ -65,8 +68,6 @@ export const ArticleParamsForm = ({
 
 		onApply(defaultArticleState);
 	};
-
-	const sidebarRef = useRef<HTMLElement>(null);
 
 	useEffect(() => {
 		const handleClickOutside = (e: MouseEvent) => {
@@ -95,9 +96,10 @@ export const ArticleParamsForm = ({
 			/>
 			<aside
 				ref={sidebarRef}
-				className={`${styles.container} ${
-					isMenuOpen ? styles.container_open : ''
-				}`}>
+				className={clsx(styles.container, {
+					[styles.container_open]: isMenuOpen,
+				})}
+			>
 				<form className={styles.form} onSubmit={handleSubmit}>
 					<Select
 						selected={fontFamily}
